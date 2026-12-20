@@ -235,27 +235,6 @@ function App() {
     }
   }
 
-  // Quick login helper for demo accounts
-  async function quickLogin(email, password) {
-    setBusy(true);
-    setError('');
-    try {
-      const res = await api('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email, password })
-      });
-      sessionStorage.setItem('pasim-token', res.token);
-      setToken(res.token);
-      setUser(res.user);
-      setNotice(`Berhasil masuk sebagai ${res.user.role}!`);
-      setPage('Ringkasan');
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function handleAuthenticate(e) {
     e.preventDefault();
     setBusy(true);
@@ -650,48 +629,6 @@ function App() {
               >
                 {isRegister ? 'Sudah memiliki akun? Masuk' : 'Belum memiliki akun? Daftar Sekarang'}
               </button>
-            </div>
-
-            {/* Quick Login Bar for Local Development */}
-            <div className="demo-bar">
-              <b>⚡ Akses Cepat Akun Demo (Klik untuk Masuk Langsung):</b>
-              <div className="demo-buttons">
-                <button
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => quickLogin('admin@pasim.ac.id', 'Admin12345678!')}
-                >
-                  🛡️ Admin
-                </button>
-                <button
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => quickLogin('pengurus@pasim.ac.id', 'Pengurus12345678!')}
-                >
-                  👳 Pengurus
-                </button>
-                <button
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => quickLogin('tartil@pasim.ac.id', 'Anggota12345678!')}
-                >
-                  📖 Murid Tartil
-                </button>
-                <button
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => quickLogin('tahfidz@pasim.ac.id', 'Anggota12345678!')}
-                >
-                  🎓 Murid Tahfidz
-                </button>
-                <button
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => quickLogin('alumni@pasim.ac.id', 'Anggota12345678!')}
-                >
-                  ✨ Alumni
-                </button>
-              </div>
             </div>
           </div>
         </section>

@@ -21,6 +21,7 @@ import { shortDateLabel, activityStatusInfo } from '../shared.jsx';
 
 export default function LandingPage({ setPage, activities = [], onOpenBgPicker }) {
   const upcomingActivities = activities.slice(0, 3);
+  const featuredActivity = upcomingActivities[0] || null;
 
   return (
     <div className="landing-shell">
@@ -113,16 +114,104 @@ export default function LandingPage({ setPage, activities = [], onOpenBgPicker }
           <div className="hero-card-inner">
             <div className="hero-card-header">
               <span className="badge-featured">Jadwal Terdekat</span>
-              <span className="hero-card-date">16 Desember 2026</span>
+              <span className="hero-card-date">
+                {featuredActivity?.eventDate ? shortDateLabel(featuredActivity.eventDate) : '16 Desember 2026'}
+              </span>
             </div>
-            <h3>Pengajian Bersama & Dzikir Akbar</h3>
-            <p>Kajian akbar seluruh civitas akademika Universitas Nasional PASIM untuk keberkahan ilmu dan ukhuwah.</p>
+            <h3>{featuredActivity?.title || 'Pengajian Bersama & Dzikir Akbar'}</h3>
+            <p>
+              {featuredActivity?.description ||
+                'Kajian akbar seluruh civitas akademika Universitas Nasional PASIM untuk keberkahan ilmu dan ukhuwah.'}
+            </p>
             <div className="hero-card-meta">
-              <div className="meta-row"><MapPin size={14} /> Masjid Al-Muhajirin Kampus PASIM</div>
-              <div className="meta-row"><Clock size={14} /> 19:30 - 21:30 WIB</div>
+              <div className="meta-row">
+                <MapPin size={14} /> {featuredActivity?.location || 'Masjid Al-Muhajirin Kampus PASIM'}
+              </div>
+              <div className="meta-row">
+                <Clock size={14} /> {featuredActivity?.eventTime || '19:30 - 21:30 WIB'}
+              </div>
             </div>
             <div className="hero-card-footer">
               <span className="status-live-dot"></span> Pendaftaran terbuka untuk seluruh mahasiswa
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tentang Kami Section */}
+      <section id="tentang" className="landing-section bg-soft">
+        <div className="section-header">
+          <span className="section-eyebrow">TENTANG KAMI</span>
+          <h2>Mengenal UKM PASIM Mengaji</h2>
+          <p>
+            Unit Kegiatan Mahasiswa kerohanian Islam di Universitas Nasional PASIM Bandung yang hadir sebagai wadah pembinaan bacaan Al-Qur'an, hafalan, dan kajian keislaman mahasiswa.
+          </p>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-card">
+            <div className="about-card-badge">Profil & Visi Misi</div>
+            <h3>Wadah Pembinaan Qur'ani Mahasiswa Kampus</h3>
+            <p>
+              <strong>UKM PASIM Mengaji</strong> berkomitmen mendampingi mahasiswa dari berbagai fakultas untuk belajar membaca Al-Qur'an secara tartil, memahami bacaan tahlil dan doa bersama, menuntaskan target hafalan Al-Qur'an, hingga memperkuat akhlak melalui halaqah tarbiyah rutin.
+            </p>
+
+            <div className="about-vision-box">
+              <strong>Visi</strong>
+              <p>
+                Mewujudkan generasi mahasiswa Universitas Nasional PASIM yang Qur'ani, berakhlak mulia, istiqomah dalam ibadah, dan berprestasi.
+              </p>
+            </div>
+
+            <div className="about-mission-box">
+              <strong>Misi Pembinaan</strong>
+              <ul className="program-features-list">
+                <li><CheckCircle2 size={14} /> Menyelenggarakan bimbingan Tartil &amp; Tahlil yang mudah diikuti mahasiswa pemula hingga lanjutan.</li>
+                <li><CheckCircle2 size={14} /> Memfasilitasi program Tahfidz Al-Qur'an dengan target surah dan durasi terukur (1–4 pekan).</li>
+                <li><CheckCircle2 size={14} /> Mengadakan kajian Halaqah Tarbiyah dan pengajian akbar untuk mempererat ukhuwah Islamiyah.</li>
+                <li><CheckCircle2 size={14} /> Mendorong pendampingan transparan antara pembina, pengurus, dan anggota melalui portal digital.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="about-card about-card-accent">
+            <div className="about-card-badge">Informasi Organisasi</div>
+            <h3>Struktur &amp; Jadwal Rutin UKM</h3>
+            <p>
+              Seluruh pembinaan dibimbing langsung oleh asatidz pembina dan pengurus UKM yang telah terverifikasi sehingga perkembangan setiap anggota terpantau dengan baik.
+            </p>
+
+            <div className="about-info-list">
+              <div className="about-info-item">
+                <div className="about-info-icon"><MapPin size={16} /></div>
+                <div>
+                  <strong>Sekretariat &amp; Pusat Kegiatan</strong>
+                  <span>Masjid Al-Muhajirin &amp; Ruang Pembinaan UKM, Universitas Nasional PASIM Bandung</span>
+                </div>
+              </div>
+              <div className="about-info-item">
+                <div className="about-info-icon"><Clock size={16} /></div>
+                <div>
+                  <strong>Agenda Pembinaan Mingguan</strong>
+                  <span>Kamis malam (Tahlil &amp; Doa), Sabtu pagi (Tahfidz &amp; Tasmi'), Ahad pagi (Halaqah Tarbiyah)</span>
+                </div>
+              </div>
+              <div className="about-info-item">
+                <div className="about-info-icon"><Users size={16} /></div>
+                <div>
+                  <strong>Terbuka Untuk Semua Fakultas</strong>
+                  <span>Mahasiswa baru maupun tingkat akhir dapat bergabung mulai dari jenjang dasar hingga tahfidz</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="about-cta-inline">
+              <button onClick={() => setPage('Daftar')} className="btn-landing-register">
+                <UserPlus size={15} /> Gabung UKM Sekarang
+              </button>
+              <a href="#program" className="btn-landing-login" style={{ textDecoration: 'none' }}>
+                Lihat Kurikulum <ChevronRight size={15} />
+              </a>
             </div>
           </div>
         </div>
